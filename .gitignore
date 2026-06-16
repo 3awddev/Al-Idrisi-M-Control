@@ -1,0 +1,35 @@
+# Build outputs
+build/
+build_test/
+CMakeUserPresets.json
+
+# Qt / IDE
+.vs/
+*.user
+*.suo
+*.sdf
+*.opendb
+*.VC.db
+
+# Compiled
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.exp
+
+# Logs & data
+logs/
+*.log
+*.csv
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Arduino build artifacts
+*.elf
+*.bin
+*.map

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Al-Idrisi M-1 Map</title>
+<!-- Bundle Leaflet locally before flight: https://leafletjs.com/download.html -->
+<link rel="stylesheet" href="leaflet/leaflet.css" />
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="leaflet/leaflet.js"></script>
+<style>
+html, body, #map {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+}
+body { background: #fff; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+var map = L.map('map').setView([31.6295, -7.9811], 10);
+
+var tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+tiles.once('tileerror', function() {
+    if (map.hasLayer(tiles))
+        map.removeLayer(tiles);
+});
+
+var payloadMarker = L.circleMarker([31.6295, -7.9811], {
+    radius: 8,
+    fillColor: "#e94560",
+    color: "#fff",
+    weight: 2,
+    opacity: 1,
+    fillOpacity: 0.9
+}).addTo(map);
+
+var homeMarker = L.circleMarker([31.6295, -7.9811], {
+    radius: 6,
+    fillColor: "#0078ff",
+    color: "#fff",
+    weight: 2,
+    opacity: 1,
+    fillOpacity: 0.9
+}).addTo(map);
+
+var flightPath = L.polyline([], {
+    color: '#ff4444',
+    weight: 2,
+    opacity: 0.7
+}).addTo(map);
+
+var pathCoords = [];
+
+function updatePosition(lat, lon) {
+    payloadMarker.setLatLng([lat, lon]);
+    map.panTo([lat, lon]);
+}
+
+function appendPosition(lat, lon) {
+    pathCoords.push([lat, lon]);
+    flightPath.setLatLngs(pathCoords);
+}
+
+function setHome(lat, lon) {
+    homeMarker.setLatLng([lat, lon]);
+    map.setView([lat, lon], 10);
+}
+
+new QWebChannel(qt.webChannelTransport, function(channel) {
+    var bridge = channel.objects.bridge;
+    bridge.onMapReady();
+});
+</script>
+</body>
+</html>
